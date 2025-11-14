@@ -1,0 +1,130 @@
+<!-- Cookies Consent Banner -->
+<div id="cookies-consent-banner" class="cookies-consent-banner">
+    <div class="cookies-consent-content">
+        <div class="cookies-consent-text">
+            <h3>We Value Your Privacy</h3>
+            <p>
+                We use cookies and similar technologies to enhance your experience, analyze usage, and provide personalized content. 
+                By clicking "Accept All," you consent to our use of cookies. You can manage your preferences or learn more in our 
+                <a href="cookies-policy.html" class="cookies-consent-link">Cookies Policy</a> and 
+                <a href="privacy-policy.html" class="cookies-consent-link">Privacy Policy</a>.
+            </p>
+            <div class="cookies-consent-links">
+                <a href="cookies-policy.html" class="cookies-consent-link">Learn More</a>
+                <a href="privacy-policy.html" class="cookies-consent-link">Privacy Policy</a>
+            </div>
+        </div>
+        <div class="cookies-consent-actions">
+            <button onclick="acceptAllCookies()" class="cookies-consent-btn accept">
+                Accept All
+            </button>
+            <button onclick="rejectNonEssentialCookies()" class="cookies-consent-btn reject">
+                Reject All
+            </button>
+            <button onclick="openCookieSettings()" class="cookies-consent-btn settings">
+                Customize
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Cookie Settings Modal -->
+<div id="cookies-settings-modal" class="cookies-settings-modal">
+    <div class="cookies-settings-content">
+        <div class="cookies-settings-header">
+            <h2 class="cookies-settings-title">Cookie Preferences</h2>
+            <button onclick="closeCookieSettings()" class="cookies-settings-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="cookies-settings-body">
+            <div class="cookie-category">
+                <div class="cookie-category-header">
+                    <h3 class="cookie-category-title">Essential Cookies</h3>
+                    <label class="cookie-toggle">
+                        <input type="checkbox" id="essential-toggle" checked disabled>
+                        <span class="cookie-toggle-slider"></span>
+                    </label>
+                </div>
+                <p class="cookie-category-description">
+                    These cookies are necessary for the website to function and cannot be switched off. 
+                    They are usually only set in response to actions made by you which amount to a request for services.
+                </p>
+                <p class="cookie-category-examples">
+                    Examples: Session management, security features, load balancing
+                </p>
+            </div>
+
+            <div class="cookie-category">
+                <div class="cookie-category-header">
+                    <h3 class="cookie-category-title">Functional Cookies</h3>
+                    <label class="cookie-toggle">
+                        <input type="checkbox" id="functional-toggle">
+                        <span class="cookie-toggle-slider"></span>
+                    </label>
+                </div>
+                <p class="cookie-category-description">
+                    These cookies enable enhanced functionality and personalization, such as remembering your preferences 
+                    and choices. They may be set by us or by third party providers whose services we have added to our pages.
+                </p>
+                <p class="cookie-category-examples">
+                    Examples: Language preferences, accessibility settings, user interface customization
+                </p>
+            </div>
+
+            <div class="cookie-category">
+                <div class="cookie-category-header">
+                    <h3 class="cookie-category-title">Analytics Cookies</h3>
+                    <label class="cookie-toggle">
+                        <input type="checkbox" id="analytics-toggle">
+                        <span class="cookie-toggle-slider"></span>
+                    </label>
+                </div>
+                <p class="cookie-category-description">
+                    These cookies help us understand how visitors interact with our website by collecting and reporting 
+                    information anonymously. This helps us improve our website and services.
+                </p>
+                <p class="cookie-category-examples">
+                    Examples: Google Analytics, performance monitoring, error tracking
+                </p>
+            </div>
+
+            <div class="cookie-category">
+                <div class="cookie-category-header">
+                    <h3 class="cookie-category-title">Marketing Cookies</h3>
+                    <label class="cookie-toggle">
+                        <input type="checkbox" id="marketing-toggle">
+                        <span class="cookie-toggle-slider"></span>
+                    </label>
+                </div>
+                <p class="cookie-category-description">
+                    These cookies track your activity across websites to display relevant advertisements and measure 
+                    campaign effectiveness. They may be used to build a profile of your interests.
+                </p>
+                <p class="cookie-category-examples">
+                    Examples: Social media integration, targeted advertising, conversion tracking
+                </p>
+            </div>
+        </div>
+
+        <div class="cookies-settings-footer">
+            <div class="cookies-actions">
+                <button onclick="saveCookieSettings()" class="cookies-save-btn">
+                    Save Preferences
+                </button>
+                <button onclick="acceptAllCookies()" class="cookies-accept-all-btn">
+                    Accept All
+                </button>
+                <button onclick="rejectNonEssentialCookies()" class="cookies-reject-all-btn">
+                    Reject All
+                </button>
+            </div>
+            <div class="cookies-footer-links">
+                <a href="cookies-policy.html">Cookies Policy</a>
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms-of-use.html">Terms of Use</a>
+            </div>
+        </div>
+    </div>
+</div>

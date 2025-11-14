@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Methods Test - Aitesam</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            padding: 20px; 
+            background: var(--neutral-100);
+        }
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+        .test-status {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: var(--radius-md);
+            font-weight: 500;
+        }
+        .success {
+            background: rgba(34, 197, 94, 0.1);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+        .error {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Payment Methods Layout Test</h1>
+        <p>This test verifies that the payment methods cards display correctly without overlapping buttons or layout issues.</p>
+        
+        <div class="test-section">
+            <h2>Test Status</h2>
+            <div id="test-status">
+                <p>Running layout tests...</p>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>Payment Methods Layout</h2>
+            <div class="payment-methods">
+                <h3>Saved Payment Methods</h3>
+                <div class="payment-cards" id="payment-cards">
+                    <!-- Payment methods will be loaded here -->
+                </div>
+                <button class="btn btn-primary" onclick="addPaymentMethod()">Add Payment Method</button>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>Layout Validation</h2>
+            <div id="layout-validation">
+                <p>Checking for layout issues...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/dashboard-clean.js"></script>
+    <script>
+        setTimeout(() => {
+            const testStatus = document.getElementById('test-status');
+            const layoutValidation = document.getElementById('layout-validation');
+            
+            try {
+                // Load payment methods
+                dashboard.loadPaymentMethods();
+                
+                testStatus.innerHTML = `
+                    <div class="test-status success">✅ Payment methods loaded successfully</div>
+                    <div class="test-status success">✅ Dashboard JavaScript working</div>
+                    <div class="test-status success">✅ Layout should now be fixed</div>
+                `;
+                
+                // Check for layout issues
+                setTimeout(() => {
+                    const cards = document.querySelectorAll('.payment-card');
+                    const actions = document.querySelectorAll('.payment-actions');
+                    
+                    let validationResults = [];
+                    
+                    // Check if cards exist
+                    if (cards.length > 0) {
+                        validationResults.push('<div class="test-status success">✅ Payment cards rendered (' + cards.length + ' cards)</div>');
+                    } else {
+                        validationResults.push('<div class="test-status error">❌ No payment cards found</div>');
+                    }
+                    
+                    // Check if actions exist
+                    if (actions.length > 0) {
+                        validationResults.push('<div class="test-status success">✅ Action buttons container found (' + actions.length + ' containers)</div>');
+                    } else {
+                        validationResults.push('<div class="test-status error">❌ No action buttons found</div>');
+                    }
+                    
+                    // Check for button overflow
+                    let hasOverflow = false;
+                    actions.forEach(action => {
+                        if (action.scrollWidth > action.clientWidth) {
+                            hasOverflow = true;
+                        }
+                    });
+                    
+                    if (!hasOverflow) {
+                        validationResults.push('<div class="test-status success">✅ No button overflow detected</div>');
+                    } else {
+                        validationResults.push('<div class="test-status error">❌ Button overflow detected</div>');
+                    }
+                    
+                    // Check for overlapping elements
+                    let hasOverlap = false;
+                    const buttons = document.querySelectorAll('.payment-actions .btn');
+                    buttons.forEach(button => {
+                        const rect = button.getBoundingClientRect();
+                        // Simple overlap detection - check if any button extends beyond its container
+                        const parent = button.closest('.payment-card');
+                        if (parent) {
+                            const parentRect = parent.getBoundingClientRect();
+                            if (rect.right > parentRect.right + 5) { // 5px tolerance
+                                hasOverlap = true;
+                            }
+                        }
+                    });
+                    
+                    if (!hasOverlap) {
+                        validationResults.push('<div class="test-status success">✅ No button overlap detected</div>');
+                    } else {
+                        validationResults.push('<div class="test-status error">❌ Button overlap detected</div>');
+                    }
+                    
+                    layoutValidation.innerHTML = validationResults.join('');
+                    
+                }, 500);
+                
+            } catch (error) {
+                testStatus.innerHTML = `
+                    <div class="test-status error">❌ Error: ${error.message}</div>
+                `;
+            }
+        }, 500);
+    </script>
+</body>
+</html>

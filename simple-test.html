@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Test - Aitesam</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .test-section { background: white; padding: 20px; margin: 20px 0; border-radius: 8px; }
+        .error { color: red; font-weight: bold; }
+        .success { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Simple JavaScript Test</h1>
+    
+    <div class="test-section">
+        <h2>Script Loading Test</h2>
+        <div id="script-status">Loading...</div>
+    </div>
+
+    <div class="test-section">
+        <h2>Dashboard Object Test</h2>
+        <div id="dashboard-status">Testing...</div>
+    </div>
+
+    <script>
+        console.log('Test script starting...');
+        
+        // Test script loading
+        const scriptStatus = document.getElementById('script-status');
+        scriptStatus.innerHTML = '<span class="success">✅ Test script loaded successfully</span>';
+        
+        // Wait a moment then check if dashboard.js loaded
+        setTimeout(() => {
+            console.log('Checking if dashboard object exists...');
+            const dashboardStatus = document.getElementById('dashboard-status');
+            
+            if (typeof dashboard !== 'undefined') {
+                console.log('Dashboard object exists:', dashboard);
+                dashboardStatus.innerHTML = '<span class="success">✅ Dashboard object exists</span>';
+                
+                // Test the functions
+                try {
+                    dashboard.loadRecentActivity();
+                    console.log('loadRecentActivity executed');
+                    dashboard.loadUpcomingSessions();
+                    console.log('loadUpcomingSessions executed');
+                    dashboardStatus.innerHTML += '<br><span class="success">✅ Functions executed successfully</span>';
+                } catch (error) {
+                    console.error('Function execution error:', error);
+                    dashboardStatus.innerHTML += `<br><span class="error">❌ Function error: ${error.message}</span>`;
+                }
+            } else {
+                console.error('Dashboard object not found');
+                dashboardStatus.innerHTML = '<span class="error">❌ Dashboard object not found</span>';
+            }
+        }, 500);
+    </script>
+    
+    <!-- Load dashboard.js after our test script -->
+    <script src="scripts/dashboard.js"></script>
+</body>
+</html>

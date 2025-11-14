@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login to Dashboard Flow - Aitesam Demo</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/cookies-consent.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .flow-hero {
+            background: linear-gradient(135deg, var(--primary-500), #4a6275);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .flow-hero h1 {
+            font-family: 'Lora', serif;
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .flow-hero p {
+            font-size: 20px;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .flow-steps {
+            padding: 80px 0;
+            background: var(--neutral-100);
+        }
+        
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .step-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .step-number {
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--accent-500);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent-500), #3ba89e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            color: white;
+            font-size: 32px;
+        }
+        
+        .step-card h3 {
+            color: var(--neutral-800);
+            margin: 20px 0 15px;
+            font-size: 24px;
+        }
+        
+        .step-card p {
+            color: var(--neutral-600);
+            line-height: 1.6;
+        }
+        
+        .demo-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .demo-flow {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-top: 50px;
+        }
+        
+        .demo-content {
+            padding: 40px;
+        }
+        
+        .demo-content h3 {
+            color: var(--neutral-800);
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        
+        .demo-content p {
+            color: var(--neutral-600);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        
+        .demo-preview {
+            background: var(--neutral-50);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            text-align: center;
+            border: 2px dashed var(--neutral-300);
+        }
+        
+        .demo-preview img {
+            max-width: 100%;
+            border-radius: var(--radius-md);
+            margin-bottom: 20px;
+        }
+        
+        .flow-actions {
+            text-align: center;
+            margin-top: 50px;
+            padding: 40px;
+            background: linear-gradient(135deg, var(--primary-500), #4a6275);
+            border-radius: var(--radius-lg);
+            color: white;
+        }
+        
+        .flow-actions h3 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+        
+        .flow-actions p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 30px 0;
+        }
+        
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: rgba(77, 193, 180, 0.1);
+            border-radius: var(--radius-md);
+        }
+        
+        .feature-list i {
+            color: var(--accent-500);
+            font-size: 18px;
+        }
+        
+        @media (max-width: 768px) {
+            .flow-hero h1 {
+                font-size: 36px;
+            }
+            
+            .flow-hero p {
+                font-size: 18px;
+            }
+            
+            .demo-flow {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="dashboard-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>Aitesam</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    Home
+                </a>
+                <a href="membership.html" class="nav-link">
+                    <i class="fas fa-crown"></i>
+                    Membership
+                </a>
+                <a href="login.html" class="nav-link active">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login
+                </a>
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Dashboard
+                </a>
+            </div>
+            <div class="nav-user">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <span>Demo User</span>
+                    <span>Premium Member</span>
+                </div>
+                <button class="btn btn-secondary" onclick="window.open('dashboard.html', '_blank')">
+                    <i class="fas fa-external-link-alt"></i>
+                    View Live
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="flow-hero">
+        <div class="container">
+            <h1>Seamless Login to Dashboard Flow</h1>
+            <p>Experience the complete user journey from login to accessing your personalized member dashboard. Our integrated authentication system provides a smooth transition from the login page to your comprehensive dashboard.</p>
+        </div>
+    </section>
+
+    <!-- Flow Steps -->
+    <section class="flow-steps">
+        <div class="container">
+            <div class="section-header">
+                <h2>How It Works</h2>
+                <p>Follow these simple steps to access your member dashboard</p>
+            </div>
+            
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <i class="fas fa-sign-in-alt"></i>
+                    </div>
+                    <h3>Login or Register</h3>
+                    <p>Start by visiting our login page. Enter your credentials or create a new account. The system accepts demo credentials for testing: <strong>demo@aitesam.com</strong> with password <strong>demo123</strong>.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Authentication</h3>
+                    <p>Your credentials are securely validated. On successful authentication, the system automatically sets up your session and prepares your personalized dashboard experience.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <h3>Automatic Redirect</h3>
+                    <p>Upon successful login, you're automatically redirected to your member dashboard. No manual navigation required - it's all handled seamlessly in the background.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <div class="step-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>Dashboard Welcome</h3>
+                    <p>Your dashboard loads with a personalized welcome message, showing your account status, upcoming sessions, and all the tools you need to manage your membership.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="demo-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Try It Now</h2>
+                <p>Experience the complete login-to-dashboard flow</p>
+            </div>
+            
+            <div class="demo-flow">
+                <div class="demo-content">
+                    <h3>Complete User Experience</h3>
+                    <p>Our integrated authentication system provides a seamless flow from login to dashboard access. Here's what happens when you log in:</p>
+                    
+                    <ul class="feature-list">
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span>Immediate validation and feedback</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span>Loading states for better UX</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span>Automatic session establishment</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span>Smart redirect to dashboard</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span>Personalized welcome experience</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="startDemoFlow()">
+                            <i class="fas fa-play"></i>
+                            Start Demo Flow
+                        </button>
+                        <a href="login.html" class="btn btn-secondary">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Go to Login Page
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="demo-preview">
+                    <h4 style="margin-bottom: 20px; color: var(--neutral-700);">Demo Flow Preview</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div style="background: white; padding: 20px; border-radius: var(--radius-md); border: 2px solid var(--accent-500);">
+                            <i class="fas fa-sign-in-alt" style="font-size: 48px; color: var(--accent-500); margin-bottom: 15px; display: block;"></i>
+                            <h4 style="color: var(--neutral-800); margin-bottom: 10px;">Login Page</h4>
+                            <p style="color: var(--neutral-600); font-size: 14px;">Enter your credentials and get instant feedback</p>
+                        </div>
+                        <div style="background: white; padding: 20px; border-radius: var(--radius-md); border: 2px solid var(--success);">
+                            <i class="fas fa-tachometer-alt" style="font-size: 48px; color: var(--success); margin-bottom: 15px; display: block;"></i>
+                            <h4 style="color: var(--neutral-800); margin-bottom: 10px;">Dashboard</h4>
+                            <p style="color: var(--neutral-600); font-size: 14px;">Access your personalized member portal</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="flow-actions">
+        <div class="container">
+            <h3>Ready to Experience the Dashboard?</h3>
+            <p>Start your journey with Aitesam today. Login to access your complete member dashboard with session management, billing tools, and profile settings.</p>
+            <div class="btn-group">
+                <a href="login.html" class="btn btn-primary" style="background: white; color: var(--primary-500); border: 2px solid white;">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login to Dashboard
+                </a>
+                <a href="membership.html" class="btn btn-secondary" style="border: 2px solid white; color: white;">
+                    <i class="fas fa-crown"></i>
+                    View Membership Plans
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: var(--neutral-800); color: white; padding: 40px 0;">
+        <div class="container">
+            <div style="text-align: center;">
+                <h3 style="margin-bottom: 20px;">Aitesam Authentication System</h3>
+                <p style="margin-bottom: 30px; opacity: 0.8;">Seamless login to dashboard integration for the best user experience</p>
+                <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                    <a href="login.html" class="btn btn-outline" style="color: white; border-color: white;">Login Page</a>
+                    <a href="dashboard.html" class="btn btn-outline" style="color: white; border-color: white;">Member Dashboard</a>
+                    <a href="membership.html" class="btn btn-outline" style="color: white; border-color: white;">Membership Plans</a>
+                    <a href="payment.html" class="btn btn-outline" style="color: white; border-color: white;">Payment System</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function startDemoFlow() {
+            // Simulate the demo flow
+            const steps = [
+                { message: "Opening login page...", icon: "fas fa-sign-in-alt", delay: 500 },
+                { message: "Demo credentials: demo@aitesam.com / demo123", icon: "fas fa-user", delay: 1000 },
+                { message: "Validating credentials...", icon: "fas fa-shield-alt", delay: 1500 },
+                { message: "Login successful! Redirecting to dashboard...", icon: "fas fa-check-circle", delay: 2000 }
+            ];
+
+            let currentStep = 0;
+            
+            function showStep() {
+                if (currentStep < steps.length) {
+                    const step = steps[currentStep];
+                    
+                    // Show loading overlay
+                    showDemoOverlay(step.message, step.icon);
+                    
+                    currentStep++;
+                    setTimeout(showStep, step.delay);
+                } else {
+                    // Complete demo - redirect to actual login page
+                    setTimeout(() => {
+                        hideDemoOverlay();
+                        window.location.href = 'login.html';
+                    }, 1000);
+                }
+            }
+            
+            showStep();
+        }
+
+        function showDemoOverlay(message, icon) {
+            // Create overlay if it doesn't exist
+            let overlay = document.getElementById('demo-overlay');
+            if (!overlay) {
+                overlay = document.createElement('div');
+                overlay.id = 'demo-overlay';
+                overlay.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0, 0, 0, 0.8);
+                    z-index: 9999;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                `;
+                document.body.appendChild(overlay);
+            }
+            
+            overlay.innerHTML = `
+                <div style="
+                    background: white;
+                    padding: 40px;
+                    border-radius: var(--radius-lg);
+                    text-align: center;
+                    max-width: 400px;
+                    width: 90%;
+                ">
+                    <div style="
+                        width: 60px;
+                        height: 60px;
+                        background: var(--accent-500);
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        margin: 0 auto 20px;
+                        color: white;
+                        font-size: 24px;
+                    ">
+                        <i class="${icon}"></i>
+                    </div>
+                    <h3 style="color: var(--neutral-800); margin-bottom: 10px;">Demo in Progress</h3>
+                    <p style="color: var(--neutral-600);">${message}</p>
+                </div>
+            `;
+        }
+
+        function hideDemoOverlay() {
+            const overlay = document.getElementById('demo-overlay');
+            if (overlay) {
+                overlay.remove();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clean Dashboard Test - Aitesam</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            padding: 20px; 
+            background: #f5f5f5; 
+        }
+        .test-section { 
+            background: white; 
+            padding: 20px; 
+            margin: 20px 0; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+        }
+        .error { 
+            color: red; 
+            font-weight: bold; 
+        }
+        .success { 
+            color: green; 
+            font-weight: bold; 
+        }
+        .content-display {
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .activity-item, .session-card {
+            padding: 15px;
+            margin: 10px 0;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+        }
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .session-card {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Clean Dashboard Test</h1>
+    
+    <div class="test-section">
+        <h2>Dashboard Status</h2>
+        <div id="dashboard-status">Testing dashboard object...</div>
+    </div>
+
+    <div class="test-section">
+        <h2>Recent Activities</h2>
+        <div class="content-display" id="recent-activity-list">
+            Loading recent activities...
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Upcoming Sessions</h2>
+        <div class="content-display" id="upcoming-sessions-list">
+            Loading upcoming sessions...
+        </div>
+    </div>
+
+    <script src="scripts/dashboard-clean.js"></script>
+    <script>
+        setTimeout(() => {
+            const statusDiv = document.getElementById('dashboard-status');
+            
+            if (typeof dashboard !== 'undefined') {
+                statusDiv.innerHTML = '<span class="success">✅ Dashboard object loaded successfully</span>';
+                
+                // Test loading functions
+                try {
+                    dashboard.loadRecentActivity();
+                    dashboard.loadUpcomingSessions();
+                    statusDiv.innerHTML += '<br><span class="success">✅ Recent activities and upcoming sessions loaded</span>';
+                } catch (error) {
+                    statusDiv.innerHTML += `<br><span class="error">❌ Error: ${error.message}</span>`;
+                }
+            } else {
+                statusDiv.innerHTML = '<span class="error">❌ Dashboard object not found</span>';
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

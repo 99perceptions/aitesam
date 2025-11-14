@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Validation - Aitesam</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .validation-section { 
+            background: white; 
+            padding: 20px; 
+            margin: 20px 0; 
+            border-radius: 8px; 
+            border-left: 4px solid #385063;
+        }
+        .pass { color: #4dc1b4; font-weight: bold; }
+        .fail { color: #e74c3c; font-weight: bold; }
+        .content-preview {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            margin: 10px 0;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .activity-item { 
+            padding: 10px; 
+            margin: 5px 0; 
+            background: #fff; 
+            border: 1px solid #e0e0e0; 
+            border-radius: 4px;
+        }
+        .session-card { 
+            padding: 10px; 
+            margin: 5px 0; 
+            background: #fff; 
+            border: 1px solid #e0e0e0; 
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Dashboard Validation Test</h1>
+    <p>This test validates that the recent activities and upcoming sessions are working correctly.</p>
+    
+    <div class="validation-section">
+        <h2>Validation Results</h2>
+        <div id="validation-results">
+            <p>Running tests...</p>
+        </div>
+    </div>
+
+    <div class="validation-section">
+        <h2>Recent Activities Preview</h2>
+        <div class="content-preview" id="activities-preview">
+            Loading activities...
+        </div>
+    </div>
+
+    <div class="validation-section">
+        <h2>Upcoming Sessions Preview</h2>
+        <div class="content-preview" id="sessions-preview">
+            Loading sessions...
+        </div>
+    </div>
+
+    <script src="scripts/dashboard-clean.js"></script>
+    <script>
+        setTimeout(() => {
+            const results = document.getElementById('validation-results');
+            const activitiesPreview = document.getElementById('activities-preview');
+            const sessionsPreview = document.getElementById('sessions-preview');
+            
+            let allTestsPassed = true;
+            let testResults = [];
+            
+            // Test 1: Dashboard object exists
+            if (typeof dashboard !== 'undefined') {
+                testResults.push('<span class="pass">✅ Test 1: Dashboard object loaded</span>');
+            } else {
+                testResults.push('<span class="fail">❌ Test 1: Dashboard object not found</span>');
+                allTestsPassed = false;
+            }
+            
+            // Test 2: Recent activities container exists
+            const activityContainer = document.getElementById('recent-activity-list');
+            if (activityContainer) {
+                testResults.push('<span class="pass">✅ Test 2: Recent activities container exists</span>');
+            } else {
+                testResults.push('<span class="fail">❌ Test 2: Recent activities container not found</span>');
+                allTestsPassed = false;
+            }
+            
+            // Test 3: Upcoming sessions container exists
+            const sessionsContainer = document.getElementById('upcoming-sessions-list');
+            if (sessionsContainer) {
+                testResults.push('<span class="pass">✅ Test 3: Upcoming sessions container exists</span>');
+            } else {
+                testResults.push('<span class="fail">❌ Test 3: Upcoming sessions container not found</span>');
+                allTestsPassed = false;
+            }
+            
+            // Test 4: Load functions exist
+            if (dashboard && dashboard.loadRecentActivity && dashboard.loadUpcomingSessions) {
+                testResults.push('<span class="pass">✅ Test 4: Required functions exist</span>');
+            } else {
+                testResults.push('<span class="fail">❌ Test 4: Required functions missing</span>');
+                allTestsPassed = false;
+            }
+            
+            // Execute load functions
+            if (dashboard) {
+                try {
+                    dashboard.loadRecentActivity();
+                    dashboard.loadUpcomingSessions();
+                    testResults.push('<span class="pass">✅ Test 5: Load functions executed successfully</span>');
+                } catch (error) {
+                    testResults.push(`<span class="fail">❌ Test 5: Function execution failed: ${error.message}</span>`);
+                    allTestsPassed = false;
+                }
+            }
+            
+            // Test 6: Content was rendered
+            setTimeout(() => {
+                if (activityContainer && activityContainer.innerHTML.trim() !== '' && !activityContainer.innerHTML.includes('Loading')) {
+                    testResults.push('<span class="pass">✅ Test 6: Recent activities content rendered</span>');
+                } else {
+                    testResults.push('<span class="fail">❌ Test 6: Recent activities not rendered</span>');
+                    allTestsPassed = false;
+                }
+                
+                if (sessionsContainer && sessionsContainer.innerHTML.trim() !== '' && !sessionsContainer.innerHTML.includes('Loading')) {
+                    testResults.push('<span class="pass">✅ Test 7: Upcoming sessions content rendered</span>');
+                } else {
+                    testResults.push('<span class="fail">❌ Test 7: Upcoming sessions not rendered</span>');
+                    allTestsPassed = false;
+                }
+                
+                // Final results
+                if (allTestsPassed) {
+                    testResults.unshift('<h3 style="color: #4dc1b4;">🎉 ALL TESTS PASSED! The dashboard fix was successful.</h3>');
+                } else {
+                    testResults.unshift('<h3 style="color: #e74c3c;">⚠️ Some tests failed. Please check the results above.</h3>');
+                }
+                
+                results.innerHTML = testResults.join('<br>');
+                
+                // Show content previews
+                if (activityContainer) {
+                    activitiesPreview.innerHTML = activityContainer.innerHTML;
+                }
+                
+                if (sessionsContainer) {
+                    sessionsPreview.innerHTML = sessionsContainer.innerHTML;
+                }
+            }, 500);
+            
+        }, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Aitesam | Access Your Account</title>
+    <meta name="description" content="Login to your Aitesam account to access personalized content, workshop recordings, and community features.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/cookies-consent.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <a href="index.html" title="Go to Home">
+                        <img src="https://i.postimg.cc/15M8pbGk/Asset-2.png" alt="Aitesam Logo">
+                    </a>
+                </div>
+                
+                <div class="nav-menu" id="nav-menu">
+                    <ul class="nav-list">
+
+                        <!-- Discover Aitesam Mega Menu -->
+                        <li class="nav-item nav-item-mega">
+                            <a href="#" class="nav-link nav-link-mega">Discover Aitesam <i class="fas fa-chevron-down nav-arrow"></i></a>
+                            <div class="mega-menu">
+                                <div class="mega-menu-container">
+                                    <div class="mega-menu-column">
+                                        <div class="mega-menu-content">
+                                            <h3 class="mega-menu-title">Discover Aitesam</h3>
+                                            <p class="mega-menu-description">Explore our mission, leadership, and vision for the future of Islamic guidance.</p>
+                                            <div class="mega-menu-items">
+                                                <a href="about.html" class="mega-menu-item">
+                                                    <div class="mega-menu-item-icon">
+                                                        <i class="fas fa-info-circle"></i>
+                                                    </div>
+                                                    <div class="mega-menu-item-content">
+                                                        <h4>About Us</h4>
+                                                        <p>Learn about our mission and approach to Islamic guidance</p>
+                                                    </div>
+                                                </a>
+                                                <a href="our-leadership.html" class="mega-menu-item">
+                                                    <div class="mega-menu-item-icon">
+                                                        <i class="fas fa-users"></i>
+                                                    </div>
+                                                    <div class="mega-menu-item-content">
+                                                        <h4>Our Leadership</h4>
+                                                        <p>Meet the dedicated team behind Aitesam's vision</p>
+                                                    </div>
+                                                </a>
+                                                <a href="future-plans.html" class="mega-menu-item">
+                                                    <div class="mega-menu-item-icon">
+                                                        <i class="fas fa-road"></i>
+                                                    </div>
+                                                    <div class="mega-menu-item-content">
+                                                        <h4>Future Plans</h4>
+                                                        <p>Discover our roadmap and upcoming initiatives</p>
+                                                    </div>
+                                                </a>
+                                                <a href="in-the-news.html" class="mega-menu-item">
+                                                    <div class="mega-menu-item-icon">
+                                                        <i class="fas fa-newspaper"></i>
+                                                    </div>
+                                                    <div class="mega-menu-item-content">
+                                                        <h4>In the News</h4>
+                                                        <p>Media coverage and press mentions of Aitesam</p>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        
+                        <!-- Membership Mega Menu -->
+                        <li class="nav-item nav-item-mega">
+                            <a href="#" class="nav-link nav-link-mega">Membership <i class="fas fa-chevron-down nav-arrow"></i></a>
+                            <div class="mega-menu">
+                                <div class="mega-menu-container">
+                                    <div class="mega-menu-column">
+                                        <div class="mega-menu-content">
+                                            <h3 class="mega-menu-title">Membership</h3>
+                                            <p class="mega-menu-description">Choose the membership plan that fits your spiritual journey.</p>
+                                            <div class="mega-menu-items">
+                                                <a href="membership.html" class="mega-menu-item">
+                                                    <div class="mega-menu-item-icon">
+                                                        <i class="fas fa-crown"></i>
+                                                    </div>
+                                                    <div class="mega-menu-item-content">
+                                                        <h4>Plans & Pricing</h4>
+                                                        <p>Compare membership tiers and find your perfect fit</p>
+                                                    </div>
+                                                </a>
+                                                <a href="partners.html" class="mega-menu-item">
+                                                    <div class="mega-menu-item-icon">
+                                                        <i class="fas fa-handshake"></i>
+                                                    </div>
+                                                    <div class="mega-menu-item-content">
+                                                        <h4>Partnerships</h4>
+                                                        <p>Collaborate with Aitesam to expand your reach</p>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        
+                        <li><a href="speakers.html" class="nav-link">Speakers</a></li>
+                        <li><a href="events.html" class="nav-link">Events</a></li>
+                        <li><a href="careers.html" class="nav-link">Careers</a></li>
+                        <li><a href="blog.html" class="nav-link">Blog</a></li>
+                        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                    </ul>
+                </div>
+                
+                <div class="nav-actions">
+                    <a href="login.html" class="btn-login active">Login</a>
+                    <a href="dashboard.html" class="btn-login">Member Portal</a>
+                    <a href="contact.html" class="btn-primary">Get in Touch</a>
+                </div>
+                
+                <div class="nav-toggle" id="nav-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Login Section -->
+        <section class="auth-section">
+            <div class="container">
+                <!-- Combined Content Container -->
+                <div class="auth-main-content">
+                    <!-- Header Section -->
+                    <div class="auth-header-section">
+                        <h1>Welcome Back</h1>
+                        <p>Sign in to access your personalized Islamic guidance and community resources.</p>
+                        <p class="auth-subtitle">Access personalized content, exclusive workshops, and connect with our community of families seeking authentic Islamic guidance.</p>
+                    </div>
+
+                    <!-- Login Form -->
+                    <div class="auth-form-container" id="login-form-container">
+                        <form class="auth-form" id="login-form">
+                            <div class="form-group">
+                                <label for="login-email">Email Address</label>
+                                <input type="email" id="login-email" name="email" required placeholder="Enter your email address">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="login-password">Password</label>
+                                <div class="password-input">
+                                    <input type="password" id="login-password" name="password" required placeholder="Enter your password">
+                                    <button type="button" class="password-toggle" onclick="togglePassword('login-password')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="form-options">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="remember-me" name="remember-me">
+                                    <label for="remember-me">Remember me</label>
+                                </div>
+                                <a href="#" class="forgot-password">Forgot password?</a>
+                            </div>
+                            
+                            <div class="demo-credentials">
+                                <strong>Demo Access:</strong> Use any email and password to test the login flow. 
+                                Try <strong>demo@aitesam.com</strong> with password <strong>demo123</strong> for a featured experience.
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-full" id="sign-in-btn" onclick="handleLoginClick(event)">Sign In</button>
+                        </form>
+                        
+                        <div class="auth-divider">
+                            <span>or</span>
+                        </div>
+                        
+                        <div class="social-login">
+                            <button class="btn btn-secondary social-btn google-btn">
+                                <i class="fab fa-google"></i>
+                                Continue with Google
+                            </button>
+                            <button class="btn btn-secondary social-btn facebook-btn">
+                                <i class="fab fa-facebook-f"></i>
+                                Continue with Facebook
+                            </button>
+                        </div>
+                        
+                        <div class="auth-footer">
+                            <p>Don't have an account? <a href="#" onclick="switchToRegister()">Create one here</a></p>
+                        </div>
+                    </div>
+
+                    <!-- Registration Form -->
+                    <div class="auth-form-container" id="register-form-container" style="display: none;">
+                        <form class="auth-form" id="register-form">
+                            <div class="form-group">
+                                <label for="register-name">Full Name</label>
+                                <input type="text" id="register-name" name="name" required placeholder="Enter your full name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="register-email">Email Address</label>
+                                <input type="email" id="register-email" name="email" required placeholder="Enter your email address">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="register-password">Password</label>
+                                <div class="password-input">
+                                    <input type="password" id="register-password" name="password" required placeholder="Create a password" minlength="8">
+                                    <button type="button" class="password-toggle" onclick="togglePassword('register-password')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <small class="password-requirements">Must be at least 8 characters with letters and numbers</small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="register-confirm-password">Confirm Password</label>
+                                <div class="password-input">
+                                    <input type="password" id="register-confirm-password" name="confirm-password" required placeholder="Confirm your password">
+                                    <button type="button" class="password-toggle" onclick="togglePassword('register-confirm-password')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="register-interests">Primary Interest (Optional)</label>
+                                <select id="register-interests" name="interests">
+                                    <option value="">Select your primary interest</option>
+                                    <option value="parenting">Islamic Parenting</option>
+                                    <option value="workplace">Workplace Ethics</option>
+                                    <option value="youth">Youth Guidance</option>
+                                    <option value="seniors">Senior Purpose</option>
+                                    <option value="general">General Islamic Guidance</option>
+                                </select>
+                            </div>
+                            
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="agree-terms" name="agree-terms" required>
+                                <label for="agree-terms">I agree to the <a href="#" target="_blank">Terms of Service</a> and <a href="#" target="_blank">Privacy Policy</a></label>
+                            </div>
+                            
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="subscribe-newsletter" name="subscribe-newsletter">
+                                <label for="subscribe-newsletter">Subscribe to our newsletter for Islamic guidance and community updates</label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+                        </form>
+                        
+                        <div class="auth-divider">
+                            <span>or</span>
+                        </div>
+                        
+                        <div class="social-login">
+                            <button class="btn btn-secondary social-btn google-btn">
+                                <i class="fab fa-google"></i>
+                                Sign up with Google
+                            </button>
+                            <button class="btn btn-secondary social-btn facebook-btn">
+                                <i class="fab fa-facebook-f"></i>
+                                Sign up with Facebook
+                            </button>
+                        </div>
+                        
+                        <div class="auth-footer">
+                            <p>Already have an account? <a href="#" onclick="switchToLogin()">Sign in here</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features Section -->
+                <div class="auth-features-section">
+                    <h3>Your Gateway to Islamic Clarity</h3>
+                    
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <i class="fas fa-video"></i>
+                            <div>
+                                <h4>Workshop Recordings</h4>
+                                <p>Access recorded sessions from expert speakers</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <i class="fas fa-book"></i>
+                            <div>
+                                <h4>Personalized Resources</h4>
+                                <p>Curated content based on your interests</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <h4>Community Forum</h4>
+                                <p>Connect with like-minded families</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <i class="fas fa-calendar"></i>
+                            <div>
+                                <h4>Event Registration</h4>
+                                <p>Easy registration for workshops and events</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial">
+                        <blockquote>
+                            "Aitesam has transformed how our family navigates modern challenges while staying true to our Islamic values. The personalized guidance has been invaluable."
+                        </blockquote>
+                        <cite>— Ahmed & Fatima Hassan, Members since 2024</cite>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- Benefits Section -->
+        <section class="auth-benefits">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Why Create an Account?</h2>
+                    <p>Unlock the full potential of Aitesam's Islamic guidance platform</p>
+                </div>
+                
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>Personalized Learning</h3>
+                        <p>Receive customized recommendations based on your interests, family situation, and spiritual growth goals.</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <h3>Downloadable Resources</h3>
+                        <p>Access study guides, reflection worksheets, and practical action plans for offline use.</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>Expert Q&A</h3>
+                        <p>Submit questions to our speakers and receive personalized guidance from Islamic scholars.</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h3>Progress Tracking</h3>
+                        <p>Monitor your spiritual growth journey with progress reports and achievement badges.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+            <div class="container">
+                <div class="actions-grid">
+                    <div class="action-card">
+                        <i class="fas fa-question-circle"></i>
+                        <h3>Need Help?</h3>
+                        <p>Having trouble with your account? Our support team is here to help.</p>
+                        <a href="contact.html" class="btn btn-secondary">Contact Support</a>
+                    </div>
+                    
+                    <div class="action-card">
+                        <i class="fas fa-key"></i>
+                        <h3>Forgot Password?</h3>
+                        <p>Reset your password quickly and securely to regain access to your account.</p>
+                        <a href="#" class="btn btn-secondary">Reset Password</a>
+                    </div>
+                    
+                    <div class="action-card">
+                        <i class="fas fa-users"></i>
+                        <h3>New to Aitesam?</h3>
+                        <p>Learn more about our mission and how we can help your family find clarity.</p>
+                        <a href="about.html" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Aitesam</h3>
+                    <p>Providing clarity and guidance through authentic Islamic teachings for modern life challenges.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Discover</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="our-leadership.html">Our Leadership</a></li>
+                        <li><a href="future-plans.html">Future Plans</a></li>
+                        <li><a href="in-the-news.html">In the News</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="speakers.html">Our Speakers</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="membership.html">Membership</a></li>
+                        <li><a href="partners.html">Partnerships</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="dashboard.html">Member Dashboard</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-legal">
+                <p>&copy; 2025 Aitesam. All rights reserved. | <a href="privacy-policy.html">Privacy Policy</a> | <a href="terms-of-use.html">Terms of Use</a> | <a href="cookies-policy.html">Cookies Policy</a></p>
+                <p class="legal-notice">Designed with Islamic values in mind.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="scripts/main.js"></script>
+    <script>
+        // Form switching functionality
+        function switchToRegister() {
+            document.getElementById('login-form-container').style.display = 'none';
+            document.getElementById('register-form-container').style.display = 'block';
+        }
+
+        function switchToLogin() {
+            document.getElementById('register-form-container').style.display = 'none';
+            document.getElementById('login-form-container').style.display = 'block';
+        }
+
+        // Password toggle functionality
+        function togglePassword(fieldId) {
+            const field = document.getElementById(fieldId);
+            const button = field.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            if (field.type === 'password') {
+                field.type = 'text';
+                icon.className = 'fas fa-eye-slash';
+            } else {
+                field.type = 'password';
+                icon.className = 'fas fa-eye';
+            }
+        }
+
+        // Form validation and submission
+        function initLoginForm() {
+            const loginForm = document.getElementById('login-form');
+            if (!loginForm) {
+                console.error('Login form not found');
+                return;
+            }
+            
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                console.log('Login form submitted'); // Debug log
+                
+                const email = document.getElementById('login-email').value.trim();
+                const password = document.getElementById('login-password').value;
+                
+                console.log('Email:', email); // Debug log
+                console.log('Password length:', password.length); // Debug log
+                
+                // Basic validation
+                if (!email || !password) {
+                    showLoginMessage('Please fill in all required fields.', 'error');
+                    return;
+                }
+                
+                // Show loading state
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in...';
+                submitBtn.disabled = true;
+                
+                // Simulate login process with loading delay
+                setTimeout(() => {
+                    console.log('Processing login...'); // Debug log
+                    
+                    // Check for demo credentials or proceed with login
+                    if (email === 'demo@aitesam.com' && password === 'demo123') {
+                        console.log('Demo login successful'); // Debug log
+                        showLoginMessage('Login successful! Redirecting to your dashboard...', 'success');
+                        localStorage.setItem('justLoggedIn', 'true');
+                        localStorage.setItem('showWelcome', 'true');
+                        setTimeout(() => {
+                            window.location.href = 'dashboard.html';
+                        }, 1500);
+                    } else if (email && password) {
+                        // For demo purposes, accept any valid email/password combination
+                        console.log('General login successful'); // Debug log
+                        showLoginMessage('Login successful! Redirecting to your dashboard...', 'success');
+                        localStorage.setItem('justLoggedIn', 'true');
+                        localStorage.setItem('showWelcome', 'true');
+                        setTimeout(() => {
+                            window.location.href = 'dashboard.html';
+                        }, 1500);
+                    } else {
+                        console.log('Login failed'); // Debug log
+                        showLoginMessage('Invalid email or password. Please try again.', 'error');
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                    }
+                }, 1000);
+                
+                // In real implementation, this would make an API call to authenticate
+                // fetch('/api/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) })
+                //     .then(response => response.json())
+                //     .then(data => {
+                //         if (data.success) {
+                //             window.location.href = 'dashboard.html';
+                //         } else {
+                //             showLoginMessage(data.message || 'Invalid credentials. Please try again.', 'error');
+                //         }
+                //     });
+            });
+            
+            console.log('Login form initialized'); // Debug log
+        }
+        
+        // Backup direct click handler
+        function handleLoginClick(event) {
+            event.preventDefault();
+            console.log('Direct button click handler triggered'); // Debug log
+            
+            const loginForm = document.getElementById('login-form');
+            if (loginForm) {
+                loginForm.dispatchEvent(new Event('submit'));
+            }
+        }
+        
+        // Initialize when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initLoginForm);
+        } else {
+            initLoginForm();
+        }
+
+        document.getElementById('register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const firstName = formData.get('first-name');
+            const lastName = formData.get('last-name');
+            const email = formData.get('email');
+            const password = formData.get('password');
+            const confirmPassword = formData.get('confirm-password');
+            
+            // Validation
+            if (!firstName || !lastName || !email || !password || !confirmPassword) {
+                showRegisterMessage('Please fill in all required fields.', 'error');
+                return;
+            }
+            
+            // Password validation
+            if (password !== confirmPassword) {
+                showRegisterMessage('Passwords do not match. Please try again.', 'error');
+                return;
+            }
+            
+            if (password.length < 8) {
+                showRegisterMessage('Password must be at least 8 characters long.', 'error');
+                return;
+            }
+            
+            // Check agreement to terms
+            if (!formData.get('agree-terms')) {
+                showRegisterMessage('Please agree to the Terms of Service and Privacy Policy.', 'error');
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating account...';
+            submitBtn.disabled = true;
+            
+            // Simulate registration process with loading delay
+            setTimeout(() => {
+                // For demo purposes, accept any valid registration
+                showRegisterMessage('Account created successfully! Redirecting to your dashboard...', 'success');
+                localStorage.setItem('justLoggedIn', 'true');
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 2000);
+                
+                // In real implementation, this would make an API call to create the account
+                // fetch('/api/auth/register', { method: 'POST', body: formData })
+                //     .then(response => response.json())
+                //     .then(data => {
+                //         if (data.success) {
+                //             showRegisterMessage('Account created successfully! Please check your email to verify your account.', 'success');
+                //             setTimeout(() => {
+                //                 window.location.href = 'dashboard.html';
+                //             }, 2000);
+                //         } else {
+                //             showRegisterMessage(data.message || 'Registration failed. Please try again.', 'error');
+                //             submitBtn.innerHTML = originalText;
+                //             submitBtn.disabled = false;
+                //         }
+                //     });
+            }, 1500);
+        });
+
+        // Social login handlers (placeholder functionality)
+        document.querySelectorAll('.social-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const provider = this.textContent.includes('Google') ? 'Google' : 'Facebook';
+                alert(`${provider} authentication will be implemented with backend integration. This demonstrates the UI flow.`);
+                // In real implementation: window.location.href = `/auth/${provider.toLowerCase()}`;
+            });
+        });
+
+        // Password requirements check
+        document.getElementById('register-password').addEventListener('input', function() {
+            const password = this.value;
+            const requirements = document.querySelector('.password-requirements');
+            
+            if (password.length >= 8 && /[a-zA-Z]/.test(password) && /[0-9]/.test(password)) {
+                requirements.style.color = 'var(--brand-accent)';
+                requirements.textContent = '✓ Password meets requirements';
+            } else {
+                requirements.style.color = '#666';
+                requirements.textContent = 'Must be at least 8 characters with letters and numbers';
+            }
+        });
+
+        // Message display functions
+        function showLoginMessage(message, type) {
+            removeExistingMessages();
+            const form = document.getElementById('login-form');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `auth-message ${type}`;
+            messageDiv.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                ${message}
+            `;
+            form.insertBefore(messageDiv, form.firstChild);
+            
+            if (type === 'success') {
+                setTimeout(() => {
+                    removeExistingMessages();
+                }, 5000);
+            }
+        }
+
+        function showRegisterMessage(message, type) {
+            removeExistingMessages();
+            const form = document.getElementById('register-form');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `auth-message ${type}`;
+            messageDiv.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                ${message}
+            `;
+            form.insertBefore(messageDiv, form.firstChild);
+            
+            if (type === 'success') {
+                setTimeout(() => {
+                    removeExistingMessages();
+                }, 5000);
+            }
+        }
+
+        function removeExistingMessages() {
+            document.querySelectorAll('.auth-message').forEach(msg => msg.remove());
+        }
+    </script>
+
+    <style>
+        /* Authentication Message Styles */
+        .auth-message {
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            animation: slideIn 0.3s ease;
+        }
+
+        .auth-message.success {
+            background: rgba(34, 197, 94, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+        .auth-message.error {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .auth-message i {
+            font-size: 16px;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Enhanced button loading state */
+        .auth-form button[type="submit"]:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* Demo credentials info box */
+        .demo-credentials {
+            background: rgba(77, 193, 180, 0.1);
+            border: 1px solid rgba(77, 193, 180, 0.3);
+            border-radius: var(--radius-md);
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 14px;
+            color: var(--neutral-700);
+        }
+
+        .demo-credentials strong {
+            color: var(--accent-500);
+        }
+
+        @media (max-width: 768px) {
+            .auth-message {
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+        }
+    </style>
+
+    <!-- Cookies Consent Banner -->
+    <div id="cookies-consent-banner" class="cookies-consent-banner">
+        <div class="cookies-consent-content">
+            <div class="cookies-consent-text">
+                <h3>We Value Your Privacy</h3>
+                <p>
+                    We use cookies and similar technologies to enhance your experience, analyze usage, and provide personalized content. 
+                    By clicking "Accept All," you consent to our use of cookies. You can manage your preferences or learn more in our 
+                    <a href="cookies-policy.html" class="cookies-consent-link">Cookies Policy</a> and 
+                    <a href="privacy-policy.html" class="cookies-consent-link">Privacy Policy</a>.
+                </p>
+                <div class="cookies-consent-links">
+                    <a href="cookies-policy.html" class="cookies-consent-link">Learn More</a>
+                    <a href="privacy-policy.html" class="cookies-consent-link">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="cookies-consent-actions">
+                <button onclick="acceptAllCookies()" class="cookies-consent-btn accept">
+                    Accept All
+                </button>
+                <button onclick="rejectNonEssentialCookies()" class="cookies-consent-btn reject">
+                    Reject All
+                </button>
+                <button onclick="openCookieSettings()" class="cookies-consent-btn settings">
+                    Customize
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Settings Modal -->
+    <div id="cookies-settings-modal" class="cookies-settings-modal">
+        <div class="cookies-settings-content">
+            <div class="cookies-settings-header">
+                <h2 class="cookies-settings-title">Cookie Preferences</h2>
+                <button onclick="closeCookieSettings()" class="cookies-settings-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="cookies-settings-body">
+                <div class="cookie-category">
+                    <div class="cookie-category-header">
+                        <h3 class="cookie-category-title">Essential Cookies</h3>
+                        <label class="cookie-toggle">
+                            <input type="checkbox" id="essential-toggle" checked disabled>
+                            <span class="cookie-toggle-slider"></span>
+                        </label>
+                    </div>
+                    <p class="cookie-category-description">
+                        These cookies are necessary for the website to function and cannot be switched off. 
+                        They are usually only set in response to actions made by you which amount to a request for services.
+                    </p>
+                    <p class="cookie-category-examples">
+                        Examples: Session management, security features, load balancing
+                    </p>
+                </div>
+
+                <div class="cookie-category">
+                    <div class="cookie-category-header">
+                        <h3 class="cookie-category-title">Functional Cookies</h3>
+                        <label class="cookie-toggle">
+                            <input type="checkbox" id="functional-toggle">
+                            <span class="cookie-toggle-slider"></span>
+                        </label>
+                    </div>
+                    <p class="cookie-category-description">
+                        These cookies enable enhanced functionality and personalization, such as remembering your preferences 
+                        and choices. They may be set by us or by third party providers whose services we have added to our pages.
+                    </p>
+                    <p class="cookie-category-examples">
+                        Examples: Language preferences, accessibility settings, user interface customization
+                    </p>
+                </div>
+
+                <div class="cookie-category">
+                    <div class="cookie-category-header">
+                        <h3 class="cookie-category-title">Analytics Cookies</h3>
+                        <label class="cookie-toggle">
+                            <input type="checkbox" id="analytics-toggle">
+                            <span class="cookie-toggle-slider"></span>
+                        </label>
+                    </div>
+                    <p class="cookie-category-description">
+                        These cookies help us understand how visitors interact with our website by collecting and reporting 
+                        information anonymously. This helps us improve our website and services.
+                    </p>
+                    <p class="cookie-category-examples">
+                        Examples: Google Analytics, performance monitoring, error tracking
+                    </p>
+                </div>
+
+                <div class="cookie-category">
+                    <div class="cookie-category-header">
+                        <h3 class="cookie-category-title">Marketing Cookies</h3>
+                        <label class="cookie-toggle">
+                            <input type="checkbox" id="marketing-toggle">
+                            <span class="cookie-toggle-slider"></span>
+                        </label>
+                    </div>
+                    <p class="cookie-category-description">
+                        These cookies track your activity across websites to display relevant advertisements and measure 
+                        campaign effectiveness. They may be used to build a profile of your interests.
+                    </p>
+                    <p class="cookie-category-examples">
+                        Examples: Social media integration, targeted advertising, conversion tracking
+                    </p>
+                </div>
+            </div>
+
+            <div class="cookies-settings-footer">
+                <div class="cookies-actions">
+                    <button onclick="saveCookieSettings()" class="cookies-save-btn">
+                        Save Preferences
+                    </button>
+                    <button onclick="acceptAllCookies()" class="cookies-accept-all-btn">
+                        Accept All
+                    </button>
+                    <button onclick="rejectNonEssentialCookies()" class="cookies-reject-all-btn">
+                        Reject All
+                    </button>
+                </div>
+                <div class="cookies-footer-links">
+                    <a href="cookies-policy.html">Cookies Policy</a>
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <a href="terms-of-use.html">Terms of Use</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

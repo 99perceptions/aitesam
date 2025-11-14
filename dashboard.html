@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Dashboard - Aitesam</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="dashboard-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="index.html">
+                    <img src="https://i.postimg.cc/15M8pbGk/Asset-2.png" alt="Aitesam Logo" class="nav-logo">
+                </a>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-link active" data-section="overview">
+                    <i class="fas fa-home"></i>
+                    Dashboard
+                </a>
+                <a href="#" class="nav-link" data-section="sessions">
+                    <i class="fas fa-calendar"></i>
+                    My Sessions
+                </a>
+                <a href="#" class="nav-link" data-section="billing">
+                    <i class="fas fa-receipt"></i>
+                    Billing
+                </a>
+                <a href="#" class="nav-link" data-section="profile">
+                    <i class="fas fa-user"></i>
+                    Profile
+                </a>
+                <a href="#" class="nav-link" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </a>
+            </div>
+            <div class="nav-user">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <span id="user-name">Ahmed Rahman</span>
+                    <span id="user-plan">Premium Member</span>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard Content -->
+    <main class="dashboard-main">
+        <!-- Overview Section -->
+        <section id="overview" class="dashboard-section active">
+            <div class="section-header">
+                <h1>Welcome back, <span id="user-display-name">Ahmed!</span></h1>
+                <p>Here's an overview of your membership</p>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="sessions-attended">12</h3>
+                        <p>Sessions Attended</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="upcoming-sessions">3</h3>
+                        <p>Upcoming Sessions</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="certifications">2</h3>
+                        <p>Certifications Earned</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-days"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="membership-days">45</h3>
+                        <p>Days as Member</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Current Plan -->
+            <div class="plan-overview">
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <h3>Current Plan: <span id="current-plan-name">Premium</span></h3>
+                        <span class="plan-status active">Active</span>
+                    </div>
+                    <div class="plan-details">
+                        <div class="plan-price">
+                            <span class="price">$<span id="plan-price">79</span></span>
+                            <span class="period">/month</span>
+                        </div>
+                        <div class="plan-renewal">
+                            <p>Next billing: <span id="next-billing">March 15, 2025</span></p>
+                        </div>
+                        <div class="plan-actions">
+                            <button class="btn btn-primary" onclick="changePlan()">Change Plan</button>
+                            <button class="btn btn-secondary" onclick="cancelPlan()">Cancel Plan</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="recent-activity">
+                <h3>Recent Activity</h3>
+                <div class="activity-list" id="recent-activity-list">
+                    <!-- Activity items will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Upcoming Sessions -->
+            <div class="upcoming-sessions">
+                <h3>Upcoming Sessions</h3>
+                <div class="sessions-grid" id="upcoming-sessions-list">
+                    <!-- Upcoming sessions will be loaded here -->
+                </div>
+                <div class="view-all">
+                    <a href="#" onclick="showSection('sessions')">View All Sessions</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sessions Section -->
+        <section id="sessions" class="dashboard-section">
+            <div class="section-header">
+                <h1>My Sessions</h1>
+                <p>Track your workshop and session attendance</p>
+            </div>
+
+            <!-- Session Filters -->
+            <div class="session-filters">
+                <button class="filter-btn active" data-filter="all">All Sessions</button>
+                <button class="filter-btn" data-filter="upcoming">Upcoming</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+                <button class="filter-btn" data-filter="missed">Missed</button>
+            </div>
+
+            <!-- Sessions List -->
+            <div class="sessions-container" id="sessions-container">
+                <!-- Sessions will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Billing Section -->
+        <section id="billing" class="dashboard-section">
+            <div class="section-header">
+                <h1>Billing & Payments</h1>
+                <p>Manage your payment methods and view transaction history</p>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="payment-methods">
+                <h3>Saved Payment Methods</h3>
+                <div class="payment-cards" id="payment-cards">
+                    <!-- Payment methods will be loaded here -->
+                </div>
+                <button class="btn btn-primary" onclick="addPaymentMethod()">Add Payment Method</button>
+            </div>
+
+            <!-- Transaction History -->
+            <div class="transaction-history">
+                <h3>Transaction History</h3>
+                <div class="transactions-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Invoice</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transaction-history-body">
+                            <!-- Transactions will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="dashboard-section">
+            <div class="section-header">
+                <h1>Profile Settings</h1>
+                <p>Manage your personal information and preferences</p>
+            </div>
+
+            <div class="profile-form">
+                <!-- Profile Picture Section -->
+                <div class="profile-picture-section">
+                    <label for="profile-picture" class="profile-picture-label">Profile Picture</label>
+                    <div class="profile-picture-container">
+                        <div class="profile-picture-display" id="profile-picture-display">
+                            <div class="profile-picture-placeholder" id="profile-picture-placeholder">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <img id="profile-picture-preview" src="" alt="Profile Picture" style="display: none;">
+                        </div>
+                        <div class="profile-picture-actions">
+                            <button type="button" class="btn btn-secondary" onclick="document.getElementById('profile-picture').click()">
+                                <i class="fas fa-camera"></i>
+                                Change Photo
+                            </button>
+                            <button type="button" class="btn btn-outline" onclick="removeProfilePicture()" id="remove-picture-btn" style="display: none;">
+                                <i class="fas fa-trash"></i>
+                                Remove
+                            </button>
+                        </div>
+                        <input type="file" id="profile-picture" accept="image/*" style="display: none;" onchange="handleProfilePictureUpload(event)">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="profile-name">Full Name</label>
+                    <input type="text" id="profile-name" value="Ahmed Rahman">
+                </div>
+                <div class="form-group">
+                    <label for="profile-email">Email Address</label>
+                    <input type="email" id="profile-email" value="ahmed.rahman@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="profile-phone">Phone Number</label>
+                    <input type="tel" id="profile-phone" value="+1 (555) 123-4567">
+                </div>
+                <div class="form-group">
+                    <label for="profile-bio">Bio</label>
+                    <textarea id="profile-bio" rows="4">Seeking Islamic guidance and knowledge to strengthen my faith and family values.</textarea>
+                </div>
+                <div class="form-group">
+                    <label for="profile-company">Company</label>
+                    <input type="text" id="profile-company" value="Community Member">
+                </div>
+                <div class="form-group">
+                    <label for="profile-job-title">Job Title</label>
+                    <input type="text" id="profile-job-title" value="Seeking Knowledge">
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-primary" onclick="saveProfile()">Save Changes</button>
+                    <button class="btn btn-secondary" onclick="resetProfile()">Reset</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings" class="dashboard-section">
+            <div class="section-header">
+                <h1>Account Settings</h1>
+                <p>Customize your dashboard experience</p>
+            </div>
+
+            <div class="settings-groups">
+                <!-- Notifications -->
+                <div class="settings-group">
+                    <h3>Notifications</h3>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Email Notifications</h4>
+                            <p>Receive email updates about new sessions and important announcements</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="email-notifications" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>SMS Notifications</h4>
+                            <p>Receive SMS reminders for upcoming sessions</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="sms-notifications">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Privacy -->
+                <div class="settings-group">
+                    <h3>Privacy</h3>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Profile Visibility</h4>
+                            <p>Allow other members to see your profile information</p>
+                        </div>
+                        <div class="setting-control">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="profile-visibility" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security -->
+                <div class="settings-group">
+                    <h3>Security</h3>
+                    <div class="setting-item">
+                        <button class="btn btn-secondary" onclick="changePassword()">Change Password</button>
+                    </div>
+                    <div class="setting-item">
+                        <button class="btn btn-secondary" onclick="enableTwoFactor()">Enable Two-Factor Authentication</button>
+                    </div>
+                </div>
+
+                <!-- Danger Zone -->
+                <div class="settings-group danger-zone">
+                    <h3>Danger Zone</h3>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Delete Account</h4>
+                            <p>Permanently delete your account and all associated data</p>
+                        </div>
+                        <div class="setting-control">
+                            <button class="btn btn-danger" onclick="deleteAccount()">Delete Account</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <!-- Session Detail Modal -->
+    <div id="session-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-session-title">Session Details</h2>
+                <button class="modal-close" onclick="closeModal('session-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="session-modal-body">
+                <!-- Session details will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('session-modal')">Close</button>
+                <button class="btn btn-primary" id="modal-session-action">Join Session</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Plan Modal -->
+    <div id="plan-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Change Your Plan</h2>
+                <button class="modal-close" onclick="closeModal('plan-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="plan-options">
+                    <div class="plan-option" data-plan="basic">
+                        <h3>Basic Plan</h3>
+                        <div class="plan-price">$29/month</div>
+                        <p>Access to essential Islamic sessions and community resources</p>
+                        <button class="btn btn-outline">Select Plan</button>
+                    </div>
+                    <div class="plan-option active" data-plan="premium">
+                        <h3>Premium Plan</h3>
+                        <div class="plan-price">$79/month</div>
+                        <p>Full access to all Islamic workshops and exclusive content</p>
+                        <button class="btn btn-primary">Current Plan</button>
+                    </div>
+                    <div class="plan-option" data-plan="elite">
+                        <h3>Elite Plan</h3>
+                        <div class="plan-price">$149/month</div>
+                        <p>Everything included plus 1-on-1 Islamic guidance sessions</p>
+                        <button class="btn btn-outline">Select Plan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content success-modal">
+            <div class="modal-header">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2 id="success-title">Success!</h2>
+                <button class="modal-close" onclick="closeModal('success-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="success-message">Your changes have been saved successfully.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="confirm-title">Confirm Action</h2>
+                <button class="modal-close" onclick="closeModal('confirm-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="confirm-message">Are you sure you want to proceed?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('confirm-modal')">Cancel</button>
+                <button class="btn btn-danger" id="confirm-action">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/dashboard-clean.js"></script>
+</body>
+</html>
